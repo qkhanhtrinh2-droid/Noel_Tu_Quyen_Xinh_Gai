@@ -5,7 +5,7 @@ const $=selector=>document.querySelector(selector)
 const scene=createScene($('canvas'))
 const title=$('h1')
 title.textContent=config.christmas
-let photo=0, mode=1, timer, toast
+let photo=0, mode=1, timer, toast, photoReady=true
 let photos=config.photos.slice(0,10).map(name=>'images/'+encodeURIComponent(name))
 const picker=$('input[type=file]')
 picker.onchange=()=>{
@@ -22,11 +22,14 @@ picker.onchange=()=>{
   $('#album').textContent='Đã chọn '+photos.length+' ảnh.'
 }
 function showPhoto(){
+  if (!photoReady) return;
+  photoReady = false;
   const img=$('img')
   if(!photos.length){
     img.onerror=null
     img.src='images/demo.jpg'
     $('figcaption').textContent='Ảnh mẫu · Nhấn ? để chọn ảnh'
+    photoReady = true;
     return
   }
   const index=photo%photos.length
@@ -36,7 +39,11 @@ function showPhoto(){
     if(photos[index]!==src)return
     photos.splice(index,1)
     photo=index
+    photoReady = true;
     if(mode===3)showPhoto()
+  }
+  img.onload=()=>{
+    photoReady = true;
   }
   img.src=src
   $('figcaption').textContent='♡  '+(index+1)+' / '+photos.length
