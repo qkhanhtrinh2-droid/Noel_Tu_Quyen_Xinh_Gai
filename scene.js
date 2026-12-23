@@ -15,13 +15,13 @@ export function createScene(canvas) {
     attrs.tint.push(...new T.Color(color).convertLinearToSRGB().toArray())
     attrs.info.push(size,kind,rand()*100)
   }
-  // Trunk, aligned with the bottom of the canopy and the snowbank.
-  for(let i=0;i<4800;i++){
+  // Trunk
+  for(let i=0;i<1600;i++){
     const a=rand()*tau,t=rand(),r=18+4*t+2*Math.sin(11*a)
     point(Math.cos(a)*r,t,Math.sin(a)*r,i%12?0x874416:0xffb957,3+rand()*4,6)
   }
   const greens=[0x0b9761,0x15be66,0x7dd84c,0x0add94,0x049a65,0x8eef92,0x32b549]
-  for(let i=0;i<23000;i++){
+  for(let i=0;i<8000;i++){
     const t=rand()**.65,a=tau*rand(),layer=t*8
     const fringe=Math.sin(13*a+Math.floor(layer)*3)*.5+Math.sin(a*29)*.28
     const r=(6+206*t)*(.74+.26*(layer%1)+fringe*.085)*(.2+.82*rand()**.35)
@@ -29,20 +29,20 @@ export function createScene(canvas) {
     const gold=rand()<.14
     point(Math.cos(a)*r,y,Math.sin(a)*r,gold?0xffcf59:greens[i%7],gold?4+rand()*7:2+rand()*6)
   }
-  for(let i=0;i<4400;i++){
+  for(let i=0;i<1500;i++){
     const t=rand(),a=tau*(t*4.65+.14),r=10+199*t+(rand()-.5)*14
     point(Math.cos(a)*r,244-538*t+(rand()+rand()-1)*18,Math.sin(a)*r,i%3?0xffc43c:0xfff5b8,3+rand()**3*12,1)
   }
-  for(let i=0;i<64;i++){
-    const t=.11+.87*(i/64)**.74,a=i*2.4,r=9+196*t
+  for(let i=0;i<48;i++){
+    const t=.11+.87*(i/48)**.74,a=i*2.4,r=9+196*t
     point(Math.cos(a)*r,249-t*540,Math.sin(a)*r,[0xe51c27,0xffac20,0xcc0b15,0xffdf78,0x109cc0][i%5],(13+rand()*18)*(.6+.55*t),2)
   }
-  for(let i=0;i<1550;i++)point(rand()-.5,rand(),0,i%6?0xe6f4ff:0xffd697,1+rand()**6*9,3)
-  for(let i=0;i<3000;i++){
-    const a=rand()*tau,r=i<950?(i%2?229:253)+rand()*2:rand()**2*450
+  for(let i=0;i<700;i++)point(rand()-.5,rand(),0,i%6?0xe6f4ff:0xffd697,1+rand()**6*9,3)
+  for(let i=0;i<1200;i++){
+    const a=rand()*tau,r=i<380?(i%2?229:253)+rand()*2:rand()**2*450
     point(Math.cos(a)*r,-311+Math.sin(a)*r*.119,Math.sin(a)*r,i%3?0xfacf68:0x57da93,1+rand()*5,4)
   }
-  point(0,275,0,0xffcb46,168,5)
+  point(0,275,0,0xffcb46,120,5)
   const geometry=new T.BufferGeometry()
   for(const [name,data] of Object.entries(attrs))geometry.setAttribute(name,new T.Float32BufferAttribute(data,3))
   const uniforms=Object.fromEntries(['time','spread','aspect','scale','unit','yaw','pitch','offset','base','heightScale'].map(k=>[k,{value:0}]))
@@ -126,7 +126,7 @@ export function createScene(canvas) {
   points.frustumCulled=false
   scene.add(points)
   function resize(){
-    const w=innerWidth,h=innerHeight,ratio=Math.min(2,devicePixelRatio)
+    const w=innerWidth,h=innerHeight,ratio=Math.min(1.5,devicePixelRatio)
     renderer.setPixelRatio(ratio)
     renderer.setSize(w,h,false)
     camera.right=500*w/h;camera.left=-camera.right;camera.updateProjectionMatrix()
@@ -146,7 +146,7 @@ export function createScene(canvas) {
     const dt=Math.min(.08,(now-last)/1000);last=now
     if(!reduced){
       uniforms.time.value+=dt
-      state.yaw+=dt*(state.open?.045:.16)
+      state.yaw+=dt*(state.open?.045:.12)
     }
     for(const [k,v] of Object.entries({spread:+state.open,yaw:state.yaw,pitch:state.pitch})){
       uniforms[k].value+=(v-uniforms[k].value)*(reduced?1:1-Math.exp(-dt*(k==='spread'?3.6:6)))
