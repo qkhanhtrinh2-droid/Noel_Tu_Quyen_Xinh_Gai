@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merry Christmas</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./node_modules/@fontsource/lora/400-italic.css">
-<link rel="stylesheet" href="./node_modules/@fontsource/great-vibes/400.css">
-<link rel="stylesheet" href="./node_modules/@fontsource/be-vietnam-pro/400.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400&family=Great+Vibes&family=Lora:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <canvas id="scene"></canvas>
 <h1></h1>
 <header>
-<button id="cam"><i style="--icon:url(node_modules/lucide-static/icons/video.svg)"></i><span>Bật camera</span></button>
-<button id="guide" aria-label="Hướng dẫn"><i style="--icon:url(node_modules/lucide-static/icons/circle-help.svg)">?</i></button>
-<button id="full" aria-label="Toàn màn hình"><i style="--icon:url(node_modules/lucide-static/icons/maximize.svg)"></i></button>
+<button id="cam"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span>Bật camera</span></button>
+<button id="guide" aria-label="Hướng dẫn"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg></button>
+<button id="full" aria-label="Toàn màn hình"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
 </header>
 <aside id="preview" hidden>
   <div><video playsinline muted></video><canvas id="dots" aria-hidden="true"></canvas></div>
