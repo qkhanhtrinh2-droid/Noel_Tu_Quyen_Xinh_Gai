@@ -46,10 +46,13 @@ function notify(text){
   $('output').textContent=text
   toast=setTimeout(()=>$('output').textContent='',3600)
 }
-const buttons=['Cây thông','Bung hạt','Kỷ niệm'].map((label,i)=>{
-  const key=i+1
+const ICONS={
+  'tree-pine':`<path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z"/><path d="M12 22v-3"/>`,
+  'images':`<path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/><circle cx="13" cy="7" r="1" fill="currentColor"/><rect x="8" y="2" width="14" height="14" rx="2"/>`
+}
+const buttons=[{label:'Cây thông',key:1,icon:'tree-pine'},{label:'Kỷ niệm',key:3,icon:'images'}].map(({label,key,icon})=>{
   const btn=document.createElement('button')
-  btn.textContent=label
+  btn.innerHTML=`<svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">${ICONS[icon]}</svg>`+label
   btn.title=label+' ('+key+')'
   btn.onclick=()=>act(key)
   $('nav').append(btn)
@@ -60,8 +63,7 @@ function act(key){
   clearInterval(timer)
   document.body.classList.toggle('photo',key===3)
   if(key===3)showPhoto()
-  buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(key===i+1)))
-}
+  buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(btn.title.includes('('+key+')'))))
 act(1)
 addEventListener('keydown',e=>{
   if($('dialog').open)return
