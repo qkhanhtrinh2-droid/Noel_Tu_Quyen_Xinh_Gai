@@ -5,8 +5,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 56%,#07221c 0%,#030c10 3
 #scene,#shade{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #scene{cursor:grab}
 #scene:active{cursor:grabbing}
-h1,h2{font:400 min(10.4dvh,12vw) 'Great Vibes',cursive;margin:0;color:var(--gold)}
-h1{position:fixed;top:3.6dvh;text-align:center;width:100%;pointer-events:none;text-shadow:0 0 12px #ffad374f,0 0 40px #ff9f2638;line-height:1.3}
+h1{font:400 min(10.4dvh,12vw) 'Great Vibes',cursive;margin:0;color:var(--gold);position:fixed;top:3.6dvh;text-align:center;width:100%;pointer-events:none;text-shadow:0 0 12px #ffad374f,0 0 40px #ff9f2638;line-height:1.3}
 h1:before,h1:after{content:'✦';display:inline-block;font:0.26em serif;vertical-align:middle;margin:0 1.2em;filter:drop-shadow(0 0 6px orange)}
 
 button,dialog,nav,output{background:#0a1014da;border:1px solid #ffde962e;backdrop-filter:blur(16px);color:inherit;border-radius:30px}
@@ -35,7 +34,7 @@ dialog::backdrop{background:#0008}
 h2{font-size:38px}
 li{margin-block:7px}
 #shade{opacity:0;pointer-events:none;background:#0006;transition:.45s}
-figure,#envelope{position:fixed;top:49%;left:50%;margin:0;width:min(78vw,52dvh,520px);background:ivory;padding:14px;box-shadow:0 14px 65px #000a;transform:translate(-50%,-50%) scale(.05) rotate(16deg);opacity:0;transition:.55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+figure{position:fixed;top:49%;left:50%;margin:0;width:min(78vw,52dvh,520px);background:ivory;padding:14px;box-shadow:0 14px 65px #000a;transform:translate(-50%,-50%) scale(.05) rotate(16deg);opacity:0;transition:.55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 figure img{display:block;width:100%;max-height:50dvh;object-fit:contain}
 figure{width:fit-content;max-width:min(78vw,63dvh,570px)}
 figcaption{font:18px 'Be Vietnam Pro';text-align:center;color:#ac3830;padding-top:9px}
@@ -43,9 +42,9 @@ dialog input{display:block;width:100%;margin-top:8px}
 dialog input::file-selector-button{background:var(--gold);border:none;border-radius:16px;padding:8px 14px;cursor:pointer}
 #album{margin:8px 0 16px;color:var(--gold)}
 p{white-space:pre-line;line-height:1.65;margin-bottom:0}
-.photo figure,.letter #envelope{opacity:1;transform:translate(-50%,-50%) rotate(-3deg);pointer-events:auto}
+.photo figure{opacity:1;transform:translate(-50%,-50%) rotate(-3deg);pointer-events:auto}
+.photo #shade{opacity:1;pointer-events:auto}
 @media(min-width:721px){h1{font-size:min(10.4dvh,8vw)}}
-.photo #shade,.letter #shade{opacity:1;pointer-events:auto}
 @media(max-width:720px){
 header{top:12px;left:12px;right:12px}
 header button{height:36px;min-width:36px}
@@ -53,78 +52,7 @@ h1{top:10dvh}
 nav button{font-size:10px;height:56px}
 #preview{top:18dvh;left:8px;width:min(36vw,180px)}
 #preview footer{font-size:10px;padding:3px 6px}
-body:is(.photo,.letter) #preview{z-index:0}
+body:is(.photo) #preview{z-index:0}
 }
 @media(max-height:550px){nav{bottom:5px}nav button{height:40px;flex-direction:row;font-size:10px}header{top:6px}h1{top:3dvh}nav i{width:16px;height:16px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
-
-/* Gifts at the foot of the tree */
-#gift{position:fixed;left:50%;top:min(79.8%,calc(100% - 131px));transform:translate(-50%,-50%);width:min(76vw,37dvh,440px);height:auto;padding:0;border:0;background:none;backdrop-filter:none;filter:drop-shadow(0 5px 4px #0009)}
-#gift[hidden]{display:none}
-#gift:hover,#gift:focus-visible{transform:translate(-50%,-52%) scale(1.045);filter:drop-shadow(0 0 9px #ffc1647a)}
-#gift svg{display:block;width:100%}
-
-/* Invitation and folded stationery */
-#invite{background:linear-gradient(#fff9fa,#ffdfeb);color:#744258;border-color:#ffc2d6;text-align:center}
-#invite h2{color:#a33a60;font-size:46px}
-#invite p{margin:0 0 20px}
-#invite button{margin:auto;padding:0 28px}
-#accept{background:#a43964;color:white}
-#later{border:0;background:none;margin-top:4px}
-.sealed{background:#ffd0df;width:74px;margin:4px auto 14px;transform:rotate(-8deg);line-height:46px;font-size:23px;color:#c2145b;border-radius:4px}
-.letter #shade,#invite::backdrop{background:radial-gradient(ellipse,#fff3f7ee,#f6bdd3f7);backdrop-filter:blur(12px)}
-.letter #preview{z-index:0}
-.letter nav,.letter header,.letter h1{visibility:hidden}
-#envelope{width:min(60vw,690px);height:26dvh;top:76%;background:#eb9db9;border-radius:9px;perspective:1200px;box-shadow:0 20px 45px #982a5033;transition:opacity .4s,transform .55s}
-#envelope:before,#envelope:after{content:'';position:absolute;inset:0;pointer-events:none}
-#envelope:before{background:linear-gradient(#ffdae5,#eda6bf);clip-path:polygon(0 0,100% 0,50% 92%);transform-origin:top;transition:transform .68s .32s}
-#envelope:after{background:linear-gradient(34deg,#ffcbdc 49.7%,transparent 50%) left/51% 100% no-repeat,linear-gradient(-34deg,#ffdae7 49.7%,transparent 50%) right/51% 100% no-repeat,#edacc4;clip-path:polygon(0 0,50% 69%,100% 0,100% 100%,0 100%);border-radius:0 0 9px 9px}
-.letter #envelope{transform:translate(-50%,-50%)}
-.letter #envelope:before{transform:rotateX(178deg)}
-.card{position:absolute;bottom:0;left:2%;width:96%;height:min(74dvh,810px);border-radius:7px;background:radial-gradient(ellipse,#fffefd 35%,#fff0f4);box-shadow:0 8px 30px #92325a33;outline:3px double #daa1af;outline-offset:-11px;transform-origin:bottom;transform:scaleY(.15);opacity:0;pointer-events:none}
-.letter .card{z-index:2;transform:translateY(-6dvh);opacity:1;pointer-events:auto;transition:opacity .8s 1.52s,transform 1.05s 1.48s cubic-bezier(.15,.72,.24,1)}
-article{height:100%;padding:clamp(22px,4dvh,42px) 8%;display:flex;flex-direction:column;color:#652c44}
-article h2{font-size:clamp(30px,5.4dvh,48px);padding:0 24px;color:#ad4466;text-align:center}
-article h2:after{content:'─  ♥  ─';display:block;font:14px Georgia;color:#da84a1;margin:7px 0 14px}
-article p{margin:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#edacc4 transparent;font:italic 17px/1.52 Lora,serif;overflow-wrap:anywhere;white-space:pre-line}
-#dismiss{position:absolute;right:15px;top:15px;min-width:31px;height:31px;background:#ffdae8;font:22px Georgia;color:#9f2458}
-body:not(.letter) #dismiss{visibility:hidden}
-.bouquet{position:absolute;left:0;bottom:36%;width:min(34%,28dvh);transform-origin:50% 92%;transform:translate(50%,15%) scale(.04);opacity:0;pointer-events:none;filter:drop-shadow(0 6px 6px #8d365133)}
-.bouquet.right{left:auto;right:0;transform:translate(-50%,15%) scale(.04)}
-.letter .bouquet{opacity:1;transform:translate(-52%,-21%) rotate(-19deg);transition:transform 1.02s .47s cubic-bezier(.2,.8,.3,1.12),opacity .46s .45s}
-.letter .bouquet.right{transform:translate(52%,-21%) rotate(19deg)}
-.bouquet svg{display:block;width:100%}
-#falling{position:fixed;inset:0;overflow:hidden;pointer-events:none;perspective:640px}
-#falling span{position:absolute;top:-50px;aspect-ratio:.76;border-radius:80% 18% 62% 46%;background:radial-gradient(ellipse at top right,#ffc1d7,#ff91b5 56%,#de658e);box-shadow:inset 2px 1px 3px #ffb9ca}
-.letter #falling span{animation:drift var(--speed) var(--wait) linear infinite}
-@keyframes drift{
-  0%{transform:translate(0,0) rotate(0deg) rotateY(0)}
-  35%{transform:translate(var(--drift),39dvh) rotate(160deg) rotateY(240deg)}
-  71%{transform:translate(0,82dvh) rotate(355deg) rotateY(410deg)}
-  100%{transform:translate(var(--drift),120dvh) rotate(var(--spin)) rotateY(630deg)}
-}
-@media(max-width:780px){
-  #envelope{width:92vw;top:80%}
-  .card{height:71dvh}
-  .letter .card{transform:translateY(-4dvh)}
-  article{padding:22px 6%}
-  article p{line-height:1.38}
-  article h2:after{margin:4px 0 8px}
-  article h2{font-size:30px}
-  .bouquet{bottom:270%;width:min(29%,15dvh)}
-  .letter .bouquet{transform:translate(32%,22%) rotate(-22deg)}
-  .letter .bouquet.right{transform:translate(-32%,22%) rotate(22deg)}
-}
-@media(max-height:600px){
-  #gift{top:calc(100% - 88px)}
-  .card{height:75dvh}
-  .bouquet{bottom:40%;width:24%}
-  #envelope{width:68vw}
-  .letter .bouquet{transform:translate(-62%,-10%) rotate(-12deg)}
-  .letter .bouquet.right{transform:translate(62%,-10%) rotate(12deg)}
-  article{padding:18px 7%}
-}
-@media(prefers-reduced-motion:reduce){
-  .letter #falling span{animation:none}
-  .letter .card,.letter .bouquet,#envelope:before{transition:none}
-}
