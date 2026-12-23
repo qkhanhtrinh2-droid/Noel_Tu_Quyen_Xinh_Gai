@@ -5,25 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merry Christmas</title>
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400&family=Great+Vibes&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./node_modules/@fontsource/lora/400-italic.css">
+<link rel="stylesheet" href="./node_modules/@fontsource/great-vibes/400.css">
+<link rel="stylesheet" href="./node_modules/@fontsource/be-vietnam-pro/400.css">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <canvas id="scene"></canvas>
 <h1></h1>
 <header>
-<button id="cam"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span>Bật camera</span></button>
-<button id="guide" aria-label="Hướng dẫn"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg></button>
-<button id="full" aria-label="Toàn màn hình"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+<button id="cam"><i style="--icon:url(node_modules/lucide-static/icons/video.svg)"></i><span>Bật camera</span></button>
+<button id="guide" aria-label="Hướng dẫn"><i style="--icon:url(node_modules/lucide-static/icons/circle-help.svg)">?</i></button>
+<button id="full" aria-label="Toàn màn hình"><i style="--icon:url(node_modules/lucide-static/icons/maximize.svg)"></i></button>
 </header>
 <aside id="preview" hidden>
   <div><video playsinline muted></video><canvas id="dots" aria-hidden="true"></canvas></div>
   <footer><span id="tracking">Đang khởi động…</span><label><input type="checkbox" id="quick"> Nhanh</label></footer>
 </aside>
+<button id="gift" title="Mở thư Giáng sinh" aria-label="Mở thư Giáng sinh">
+<svg viewBox="0 0 420 136" aria-hidden="true"></svg>
+</button>
 <div id="shade"></div>
 <figure><img alt="Ảnh kỷ niệm"><figcaption>♡</figcaption></figure>
+<div id="falling" aria-hidden="true"></div>
+<section id="envelope">
+  <div class="bouquet" aria-hidden="true"></div>
+  <div class="bouquet right" aria-hidden="true"></div>
+  <div class="card">
+    <article><button id="dismiss" aria-label="Đóng thư">×</button><h2></h2><p></p></article>
+  </div>
+</section>
 <output aria-live="polite"></output>
 <nav aria-label="Điều khiển"></nav>
 <dialog>
@@ -33,13 +44,21 @@ Bật camera, đưa một hoặc hai tay vào khung hình. Giữ cử chỉ kho�
 <ol>
 <li>Nắm tay để gom hạt thành cây.</li>
 <li>Giơ riêng ngón trỏ để bung hạt. Hạt tự xoay cho đến khi bạn nắm tay. Xòe tay để điều chỉnh góc xoay.</li>
-<li>Chụm ngón cái và trỏ 0,3 giây để xem ảnh. Thả ra rồi chụm lại để xem ảnh kế tiếp.</li>
-<li>Kéo chuột hoặc xòe hai tay để xoay góc xem.</li>
+<li>Giữ một tay xòe, tay kia chụm ngón cái và trỏ để xem ảnh. Thả ra rồi chụm lại để xem ảnh kế tiếp.</li>
+<li>Thả tay sau ảnh cuối để nhận thư. Nhấn “Mở thư” hoặc giơ ngón cái lên khi có thông báo.</li>
+<li>Bấm hộp quà dưới gốc cây để mở thư hoặc nhấn phím 5.</li>
 </ol>
 <label>Chọn tối đa 10 ảnh cho lần xem này
 <input type="file" accept="image/*" multiple></label>
 <p id="album"></p>
 Bạn cũng có thể nhấn phím 1–3 hoặc chạm các nút bên dưới. Kéo để xoay, nhấn Esc để trở về cây thông.
+</dialog>
+<dialog id="invite" aria-labelledby="invitation">
+  <div class="sealed" aria-hidden="true">♥</div>
+  <h2 id="invitation">Bạn có thư!</h2>
+  <p>Một lá thư Giáng sinh đang chờ bạn.<br>Nhấn nút bên dưới hoặc giơ ngón cái 👍</p>
+  <button id="accept">Mở thư</button>
+  <button id="later">Để sau</button>
 </dialog>
 <script type="module" src="app.js"></script>
 </body></html>
