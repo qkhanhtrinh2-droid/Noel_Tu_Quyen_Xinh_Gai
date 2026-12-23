@@ -1,0 +1,31 @@
+CÂY THÔNG 3D • HƯỚNG DẪN WINDOWS
+
+1. Giải nén toàn bộ file ZIP bằng Extract All. Mở thư mục CayThong3D.
+2. Nếu máy chưa có Node.js, cài bản LTS từ https://nodejs.org/ với các tùy chọn mặc định.
+3. Nhấp đúp Chay-web.bat và giữ cửa sổ lệnh mở.
+4. Mở Chrome hoặc Edge, nhập địa chỉ hiện trong cửa sổ lệnh. Mặc định là http://localhost:5174.
+   Nếu cổng này đang được dùng, trang sẽ chạy ở cổng tiếp theo. Không mở trực tiếp index.html.
+5. Nhấn Bật camera, chọn Cho phép và giữ cử chỉ khoảng 0,3 giây.
+6. Để dừng, quay lại cửa sổ lệnh và nhấn Ctrl+C.
+
+Khung camera hiện 21 chấm trên mỗi tay. Ngón cái và trỏ chuyển hồng khi chụm. Bật Nhanh dưới camera để giảm thời gian giữ từ 0,3 xuống 0,15 giây. Nếu thao tác bị nhận nhầm, hãy tắt Nhanh.
+
+Bản ZIP đã kèm các thư viện cần dùng. Khi đã có Node.js, bạn có thể chạy ngoại tuyến.
+
+1 • Nắm tay để gom cây.
+2 • Giơ riêng ngón trỏ để bung hạt. Hạt tiếp tục quay khi hạ tay. Xòe tay hoặc kéo chuột để chỉnh góc. Tay kia vẫn có thể chụm để xem ảnh.
+3 • Chụm ngón cái và trỏ 0,3 giây để mở một ảnh. Thả 0,3 giây rồi chụm lại để xem ảnh tiếp theo. Nhấn phím 3 nhiều lần cũng chuyển ảnh.
+5 • Bấm hộp quà dưới gốc cây hoặc nhấn phím 5 để mở thư. Bấm × để đóng.
+Hai tay • Giữ một tay xòe để xoay đám hạt, tay còn lại chụm rồi thả để xem từng ảnh. Có thể đổi vai hai tay.
+Esc • Về cây thông.
+
+ĐỔI ẢNH VÀ LỜI CHÚC
+Để dùng lâu dài, chép 10 ảnh JPG vào images, đặt tên 1.jpg, 2.jpg, ... đến 10.jpg. Sau ảnh cuối, thả tay, bấm vào ảnh hoặc nhấn 3 lần nữa để hiện lời mời. Nhấn Mở thư hoặc giơ ngón cái khi lời mời xuất hiện.
+Để xem tạm, nhấn nút ? trên trang và chọn cùng lúc tối đa 10 ảnh. Khi tải lại trang, website dùng ảnh trong images.
+Nếu tên ảnh khác, mở config.js bằng Notepad, thay cả danh sách photos, ví dụ
+  photos: ["anh1.jpg", "anh2.png"],
+Sửa christmas, letterTitle và letter theo ý bạn. Giữ các dấu nháy, dấu phẩy và dấu ` bao quanh nội dung thư.
+Lưu file ở dạng UTF-8, rồi nhấn Ctrl+F5 trên trình duyệt để tải lại.
+
+THƯ DÀI
+Bạn có thể nhập nhiều đoạn trong phần letter của config.js. Giữ nguyên hai dấu ` ở đầu và cuối nội dung. Thiệp tự căn cỡ chữ theo khổ giấy. Nếu thư dài, cuộn trong phần chữ để đọc lại.
