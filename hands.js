@@ -1,4 +1,4 @@
-const base='./node_modules/@mediapipe/hands/'
+const base='https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'
 export function classify(p,aspect=1,holding=false){
   if(!p)return 0
   const distance=(i,j)=>Math.hypot((p[i].x-p[j].x)*aspect,p[i].y-p[j].y)

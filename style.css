@@ -12,7 +12,7 @@ h1:before,h1:after{content:'✦';display:inline-block;font:0.26em serif;vertical
 button,dialog,nav,output{background:#0a1014da;border:1px solid #ffde962e;backdrop-filter:blur(16px);color:inherit;border-radius:30px}
 button{display:flex;align-items:center;justify-content:center;font:inherit;cursor:pointer;height:42px;min-width:42px;transition:.2s}
 button:hover,button[aria-pressed=true]{background:#ffce7521;color:var(--gold);border-color:#ffd47866}
-i{display:block;width:20px;height:20px;background:currentColor;mask:var(--icon) center/contain no-repeat}
+.icon{display:block;width:20px;height:20px;}
 header{position:fixed;top:24px;left:2vw;right:2vw;display:flex;gap:10px;pointer-events:none}
 header button{pointer-events:auto}
 #cam{margin-right:auto;gap:9px;padding:0 17px;font-size:13px}
