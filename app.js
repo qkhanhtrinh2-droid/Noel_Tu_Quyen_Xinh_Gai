@@ -64,6 +64,7 @@ function act(key){
   document.body.classList.toggle('photo',key===3)
   if(key===3)showPhoto()
   buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(btn.title.includes('('+key+')'))))
+}
 act(1)
 addEventListener('keydown',e=>{
   if($('dialog').open)return
